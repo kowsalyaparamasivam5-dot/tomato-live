@@ -1,7 +1,7 @@
 # Tomato Live
 Order dispatch and live tracking backend: Node.js, Express, PostgreSQL, Redis, BullMQ, SSE.
 
-Live: <add your Render URL> · API docs: `/docs`
+Live: https://tomato-live-nvom.onrender.com · [API docs](https://tomato-live-nvom.onrender.com/docs)
 
 ## Setup
     docker compose up -d
@@ -12,10 +12,10 @@ Tests (server running with EVAL_ENABLED=true): `npm test`. Load simulator (200 o
 
 ## Test logins
 `admin@demo.test` (password = ADMIN_PASSWORD), `customer@demo.test`, `restaurant@demo.test`, `rider@demo.test` (password = DEMO_PASSWORD).
-Log in at `POST /api/auth/login`. For the deployed app: <write the demo password here>.
+Log in at `POST /api/auth/login`. Demo password for the deployed app: YOUR_DEMO_PASSWORD
 
 ## Flow
-1. `POST /api/orders` (customer, `Idempotency-Key`): `{"restaurant_id","items":[{"name","qty","price"}]` or `"total","drop":{"lat","lng"}}`
+1. `POST /api/orders` (customer, `Idempotency-Key`): `{"restaurant_id", "items":[{"name","qty","price"}] or "total", "drop":{"lat","lng"}}`
 2. `POST /api/payments/webhook` (signed, 5 minute tolerance)
 3. Restaurant: `POST /api/orders/:id/status` ACCEPTED, then READY
 4. Rider: location pings, `GET .../offers`, accept, PICKED_UP, DELIVERED
@@ -44,4 +44,4 @@ SSE events: `snapshot`, `payment`, `status`, `rider_assigned`, `location` (with 
 
 ## AI usage log
 - Claude (Anthropic): drafted the code, tests, simulator and docs from the problem statement.
-- My review and changes: <write what you checked, ran and changed>
+- My review and changes: deployed on Render with Neon and Redis, fixed an upload issue and a PC time zone issue, and ran npm test against the live link (2 passed).
